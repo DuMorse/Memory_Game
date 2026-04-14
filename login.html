@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="./css/style.css">
+  <title>Login</title>
+ 
+</head>
+<body>
+
+      <iframe src="fundo.html" style="position: fixed; top: 0; left: 0; 
+    width: 100vw; height: 100vh; z-index: -1; border: none;"></iframe>
+ 
+ <div class="box">
+<form onsubmit="entrar(event)">
+      <h1>Insira seu apelido</h1>
+
+    <input type="text" name="apelido" id="apelido" placeholder="Ex: Duduca" required max="10">
+  
+<button class="logar" type="submit">Jogar</button>  </form>
+  </div>
+
+ <script>
+function entrar(event) {
+  event.preventDefault(); // impede reload da página
+
+  const apelido = document.getElementById("apelido").value.trim();
+
+  if (apelido === "") {
+    alert("Insira um apelido!");
+    return;
+  }
+
+  let apelidos = JSON.parse(localStorage.getItem("apelidos")) || [];
+
+  if (apelidos.includes(apelido)) {
+    alert("Esse apelido já está em uso!");
+    return;
+  }
+
+  // salva apelido
+  apelidos.push(apelido);
+  localStorage.setItem("apelidos", JSON.stringify(apelidos));
+
+  // salva o atual
+  localStorage.setItem("apelido", apelido);
+
+  // vai pro jogo
+  window.location.href = "modo1.html";
+}
+</script>
+
+</body>
+</html>

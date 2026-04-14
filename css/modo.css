@@ -1,0 +1,164 @@
+
+@font-face {
+  font-family:'mahalini' ;
+  src: url('font/mahalini.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'roboto';
+  src: url('font/roboto-font.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'roboto-italic';
+  src: url('font\Roboto-Italic-VariableFont_wdth,wght.ttf') format(truetype);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+
+.navbar{
+  font-family: 'roboto-italic';
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:80px;
+  background:rgba(230, 128, 12, 0.4);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 40px;
+  color:#fff;
+  font-size:28px;
+  font-weight:bold;
+  backdrop-filter:blur(4px);
+  z-index:2;
+}
+
+.cards{
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 16px;
+  width: 100%;
+  max-width: 1000px; /* controla o tamanho */
+  margin: 0 auto; /* centraliza */
+}
+
+.card{
+  width:100px;
+  height:140px;
+  perspective:800px;
+}
+
+.card-inner{
+  position:relative;
+  width:100%;
+  height:100%;
+  transition:transform .4s;
+  transform-style:preserve-3d;
+  cursor:pointer;
+}
+
+.card.flipped .card-inner{
+  transform:rotateY(180deg);
+}
+
+.card-face{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  border-radius:10px;
+  backface-visibility:hidden;
+  box-shadow:2px 2px 8px rgba(0,0,0,.3);
+  background-size:cover;
+  background-position:center;
+}
+
+.card-front{
+  transform:rotateY(180deg);
+}
+
+
+
+.nadasuspeito{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  width:100%;
+}
+
+.navlateral{
+  position: fixed;
+  top: 80px;
+  right: 0px;
+  width: 80px;
+  height: 100vh;
+  background-color: rgba(230, 128, 12, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  transition: transform 0.3s ease;
+}
+ 
+
+.mensagem {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 600px;
+  z-index: 9999;
+  font-size: 18px;
+  font-family: 'roboto';
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.mensagem:not(.escondido) {
+  opacity: 1;
+}
+
+.escondido {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none; 
+}
+
+
+
+.card-back {
+  background: url('../img/modo1.jpeg') center/cover no-repeat;
+}
+
+.titulo-hard {
+  font-family: 'Mahalini', cursive;
+  font-size: 60px;
+  color: white;
+  text-align: center;
+  margin: 0;
+  letter-spacing: 2px;
+  line-height: 1.2;
+}
+
+.titulo-hard span {
+  display: block;
+}

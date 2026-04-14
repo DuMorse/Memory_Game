@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/style.css">
+    <title>Jogo da memoria</title>
+</head>
+<body>
+
+     <iframe src="fundo.html" style="position: fixed; top: 0; left: 0; 
+    width: 100vw; height: 100vh; z-index: -1; border: none;"></iframe>
+
+
+  
+
+    <div class="box">
+        <h1>Mulheres no esporte</h1>
+        <button onclick="window.location.href='login.html'">Jogar</button>
+
+        <button onclick="window.location.href='placar.html'">Placar</button>
+        <div class="creditos">DuMorse</div>
+    </div>
+
+    <script>
+  function abrirPlacar() {
+    localStorage.setItem('origem', 'menu');
+    window.location.href = 'placar.html';
+  }
+</script>
+    
+</body>
+</html>

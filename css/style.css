@@ -1,0 +1,155 @@
+
+@font-face {
+    font-family: 'dagger';
+    src: url('./font/DAGGERSQUARE.otf');
+}
+@font-face {
+    font-family: 'roboto';
+    src: url('./font/roboto-italico.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'mahalini';
+    src: url('./font/mahalini.ttf') format('truetype');
+}
+
+*{
+    padding: 0;
+    margin: 0;
+    font-family: 'roboto';
+}
+
+/* CENTRALIZAÇÃO MELHOR */
+body{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* BOTÕES MAIS BONITOS */
+button{
+    width: 65%;
+    background: linear-gradient(135deg, #ffde59, #ff9f1c);
+    border: none;
+    border-radius: 50px;
+    font-size: clamp(14px, 1.2vw, 18px);
+    height: 50px;
+    margin: 10px;
+    font-family: 'roboto';
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #3a1d00;
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+button:hover{
+    opacity: .95;
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+/* CREDITOS */
+.creditos{
+    font-size: clamp(12px, 0.8vw, 14px);
+    margin: 20px;
+    opacity: 0.7;
+}
+
+/* BOX PRINCIPAL (VIDRO) */
+.box {
+    background: rgba(109, 34, 7, 0.21);
+    backdrop-filter: blur(15px);
+    width: 75%;
+    max-width: 600px;
+    min-height: 320px;
+    border-radius: 25px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    z-index: 10;
+    padding: 30px;
+}
+
+/* TITULO */
+h1{
+    font-size: clamp(28px, 3vw, 48px);
+    font-weight: lighter;
+    color: white;
+    font-family: 'dagger';
+    text-align: center;
+    text-shadow: 0 5px 15px rgba(0,0,0,0.4);
+}
+
+/* NÃO QUEBREI, SÓ CORRIGI */
+h3{
+   margin: 6px;
+   color: black;
+   -webkit-text-stroke-width: 0.2px;
+   -webkit-text-stroke-color: black;
+   font-size: clamp(20px, 3vw, 40px);
+   font-family: 'mahalini';
+}
+
+/* INPUT MELHOR */
+input{
+    width: 60%;
+    background-color: #ffde59;
+    border-radius: 40px;
+    font-size: clamp(14px, 1.2vw, 18px);
+    height: 45px;
+    margin: 10px;
+    text-align: center;
+    border: none;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus{
+    transform: scale(1.03);
+    box-shadow: 0 0 10px rgba(255, 222, 89, 0.7);
+}
+
+/* BOTÃO LOGAR (MANTIVE ESTILO MAS MELHOREI) */
+.logar{
+  background: linear-gradient(135deg, #ffde59, #ff9f1c);
+  width: 200px; 
+  height: 50px;
+  border: 2px solid #422800;
+  border-radius: 30px;
+  box-shadow: #422800 4px 4px 0 0;
+  color: #422800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1rem;
+  margin: 10px auto;
+  transition: 0.2s;
+}
+
+.logar:hover {
+  transform: translateY(-2px);
+  box-shadow: #422800 6px 6px 0 0;
+}
+
+/* TEXTO */
+p{
+    color: antiquewhite;
+    text-align: center;
+}
+
+/* FORM */
+form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+}

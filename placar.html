@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/placar.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <title>Placar</title>
+</head>
+<body>
+
+<iframe src="fundo.html"
+style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:-1;border:none;"></iframe>
+
+<div class="suspeito">
+<div class="box">
+    <h3>PLACAR</h3>
+
+    <div class="placar" id="top3"></div>
+
+    <br>
+    <p>sua posição</p>
+    <br>
+
+    <div class="voce" id="voce"></div>
+
+</div>
+</div>
+
+<div class="click">
+    <button class="logar" id="voltarBtn" onclick="window.location.href='index.html'">Voltar ao inicio</button>
+</div>
+
+<script>
+function carregarPlacar() {
+    const ranking = JSON.parse(localStorage.getItem("ranking")) || [];
+    const apelido = localStorage.getItem("apelido");
+
+    const topDiv = document.getElementById("top3");
+    const voceDiv = document.getElementById("voce");
+
+    const medalhas = ["🥇", "🥈", "🥉"];
+
+    topDiv.innerHTML = "";
+    voceDiv.innerHTML = "";
+
+    // 🏆 TOP 3
+    ranking.slice(0, 3).forEach((player, i) => {
+        topDiv.innerHTML += `<span>${medalhas[i]} ${player.nome} - ${player.movimentos} mov | ${player.tempo}s</span><br>`;
+    });
+
+    // ⭐ JOGADOR ATUAL
+    const posicao = ranking.findIndex(p => p.nome === apelido);
+
+    if (posicao !== -1) {
+        const p = ranking[posicao];
+        voceDiv.innerHTML = `⭐ ${p.nome} - ${p.movimentos} mov | ${p.tempo}s (posição ${posicao + 1})`;
+    } else {
+        voceDiv.innerHTML = "Você ainda não jogou!";
+    }
+}
+
+window.onload = () => {
+    carregarPlacar();
+
+    const voltarBtn = document.getElementById('voltarBtn');
+    const rejogarBtn = document.getElementById('rejogarBtn');
+
+
+
+    localStorage.removeItem('origem');
+};
+</script>
+
+</body>
+</html>

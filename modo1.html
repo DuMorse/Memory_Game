@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jogo de Memória</title>
+
+  <link rel="stylesheet" href="./css/modo.css">
+</head>
+<body>
+
+<iframe src="fundo.html"
+style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:-1;border:none;"></iframe>
+
+<div class="navbar">
+  <div id="timer">00:00</div>
+  <div><span id="moviment">Movimentos:0</span></div>
+</div>
+
+<div class="nadasuspeito">
+  <div class="cards" id="board"></div>
+</div>
+
+<div class="navlateral">
+  <div class="titulo-hard">
+    <span>E</span><span>A</span><span>S</span><span>Y</span>
+  </div>
+</div>
+
+<div id="mensagem-par" class="mensagem escondido"></div>
+
+<script src="./js/game.js"></script>
+</body>
+</html>

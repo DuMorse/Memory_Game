@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundo Difícil</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff3c38, #ffb703);
+  overflow: hidden;
+}
+
+/* textura mais forte */
+.halftone {
+  position: fixed;
+  width: 150%;
+  height: 150%;
+  background: radial-gradient(circle, rgba(120,0,0,0.35) 10%, transparent 11%);
+  background-size: 18px 18px;
+}
+
+/* X mais agressivo */
+.x-shape {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  border: 8px solid rgba(255,0,0,0.2);
+  transform: rotate(45deg);
+}
+
+/* resto igual mas mais contrastado */
+.top-pattern {
+  height: 90px;
+  background: repeating-linear-gradient(45deg, rgba(0,0,0,0.1) 0 30px, transparent 30px 60px);
+}
+
+.circles {
+  position: fixed;
+  top: -150px;
+  right: -150px;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255,0,0,0.2) 20%, transparent 22%);
+}
+
+.arrow {
+  border-right: 3px solid red;
+  border-top: 3px solid red;
+}
+</style>
+</head>
+
+<body>
+<div class="halftone"></div>
+<div class="top-pattern"></div>
+<div class="x-shape x1"></div>
+<div class="x-shape x2"></div>
+<div class="x-shape x3"></div>
+<div class="x-shape x4"></div>
+<div class="circles"></div>
+</body>
+</html>

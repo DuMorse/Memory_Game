@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundo</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffd84d, #ff9f1c);
+  overflow: hidden;
+}
+
+/* TEXTURA */
+.halftone {
+  position: fixed;
+  width: 150%;
+  height: 150%;
+  background: radial-gradient(circle, rgba(255, 120, 0, 0.25) 10%, transparent 11%);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(circle at left, black 40%, transparent 80%);
+}
+
+/* X DECOR */
+.x-shape {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  border: 6px solid rgba(255,255,255,0.2);
+  transform: rotate(45deg);
+}
+
+.x1 { top: 20%; left: 15%; }
+.x2 { bottom: 25%; right: 25%; }
+.x3 { top: 65%; left: 10%; }
+.x4 { top: 15%; right: 15%; }
+
+/* LINHAS */
+.top-pattern {
+  position: fixed;
+  width: 100%;
+  height: 90px;
+  background: repeating-linear-gradient(45deg, rgba(0,0,0,0.05) 0 30px, transparent 30px 60px);
+}
+
+/* CIRCULOS */
+.circles {
+  position: fixed;
+  top: -120px;
+  right: -120px;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(255,255,255,0.2) 20%, transparent 21%);
+}
+
+/* SETAS */
+.arrows {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 6px;
+}
+.arrow {
+  width: 20px;
+  height: 20px;
+  border-right: 3px solid white;
+  border-top: 3px solid white;
+  transform: rotate(45deg);
+}
+</style>
+</head>
+
+<body>
+<div class="halftone"></div>
+<div class="top-pattern"></div>
+<div class="x-shape x1"></div>
+<div class="x-shape x2"></div>
+<div class="x-shape x3"></div>
+<div class="x-shape x4"></div>
+<div class="circles"></div>
+
+<div class="arrows">
+  <div class="arrow"></div>
+  <div class="arrow"></div>
+  <div class="arrow"></div>
+</div>
+</body>
+</html>
